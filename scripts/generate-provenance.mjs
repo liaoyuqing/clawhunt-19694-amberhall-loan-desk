@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outFile = path.join(root, 'PROVENANCE.csv');
 
-const SKIP_DIRS = new Set(['node_modules', '.next', '.git', 'data', 'evidence']);
-const SKIP_FILES = new Set(['PROVENANCE.csv', 'session-id.txt', 'problem.json', 'REQUIREMENT.md']);
+const SKIP_DIRS = new Set(['node_modules', '.next', '.git', 'data', 'evidence', 'clean']);
+const SKIP_FILES = new Set(['PROVENANCE.csv', 'session-id.txt', 'problem.json', 'REQUIREMENT.md', 'assets.json']);
 
 function walk(dir, rel = '') {
   const out = [];
@@ -18,9 +18,14 @@ function walk(dir, rel = '') {
     const relPath = rel ? rel + '/' + entry.name : entry.name;
     if (entry.isDirectory()) {
       if (SKIP_DIRS.has(entry.name)) continue;
+      if (entry.name.startsWith('.publish')) continue;
+      // 评审用临时 clone（clean / clean2 …）不属于交付内容。
+      if (/^clean\d*$/.test(entry.name)) continue;
       out.push(...walk(path.join(dir, entry.name), relPath));
     } else if (entry.isFile()) {
       if (SKIP_FILES.has(entry.name)) continue;
+      // 内部复核文档与暂存目录不进公开仓库，也不列入对外 PROVENANCE。
+      if (!rel && /^REVIEW.*\.md$/i.test(entry.name)) continue;
       out.push(relPath);
     }
   }

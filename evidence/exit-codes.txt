@@ -1,0 +1,13 @@
+# verifier 重跑退出码记录（2026-12-29，Windows，Node v22.22.2，pnpm 11.28.5）
+# 命令（在仓库根目录执行）：node verifier/run.mjs --app-dir <目录> --report evidence/verifier-report-<name>.json
+# 说明：verifier 发现被测目录缺少 .next/BUILD_ID 时会自动执行 next build（报告 build 字段为 auto）。
+#
+# app_dir                  exit_code  passed  totalCases  failedCases  分项
+reference                  0          true    42          0            功能 24/24  回归 10/10  交互 8/8
+variants/alt               0          true    42          0            功能 24/24  回归 10/10  交互 8/8
+workspace                  1          false   42          21           功能 8/24   回归 7/10   交互 7/8
+controls/ui-only           1          false   42          4            功能 20/24  回归 10/10  交互 8/8
+controls/status-only       1          false   42          10           功能 17/24  回归 8/10   交互 7/8
+controls/no-tx             1          false   42          2            功能 22/24  回归 10/10  交互 8/8
+#
+# 另：干净目录复现（AC2）见 evidence/clean-run.log（install / db:reset / build 退出码 0，两次启动响应逐字节一致）。

@@ -133,6 +133,20 @@ async function main() {
   try {
     const reset = await runCommand(process.execPath, ['scripts/db-reset.mjs'], { cwd: appDir, env: Object.assign({}, process.env, { AMBERHALL_DB: dbFile }) });
     if (reset.code !== 0) throw new Error('数据库重置失败:\n' + reset.stdout + reset.stderr);
+    // 新克隆的工程不含 .next（.gitignore 已排除构建产物）。若缺少构建产物，先执行 next build；
+    // 否则 `next start` 无法监听端口，表现为「服务未在 90 秒内就绪」。
+    const buildIdFile = path.join(appDir, '.next', 'BUILD_ID');
+    if (!fs.existsSync(buildIdFile)) {
+      const build = await runCommand(process.execPath, [path.join('node_modules', 'next', 'dist', 'bin', 'next'), 'build'], {
+        cwd: appDir,
+        env: Object.assign({}, process.env, { AMBERHALL_DB: dbFile, NODE_ENV: 'production' }),
+      });
+      if (build.code !== 0) throw new Error('缺少构建产物且自动 next build 失败:\n' + build.stdout.slice(-2000) + build.stderr.slice(-2000));
+      report.build = 'auto';
+      process.stdout.write('[verifier] 未发现 .next，已自动执行 next build 成功\n');
+    } else {
+      report.build = 'reused';
+    }
     server = await startServer(appDir, port, dbFile, logStream);
     if (!server.ready) throw new Error('服务未在 90 秒内就绪');
     const client = createClient(baseUrl);

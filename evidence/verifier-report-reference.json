@@ -1,7 +1,7 @@
 {
-  "appDir": "E:\\AI接单\\Clawhunt\\delivery\\work\\19694\\repo\\reference",
-  "baseUrl": "http://127.0.0.1:59137",
-  "startedAt": "2026-12-28T16:12:17.482Z",
+  "appDir": "E:\\AI接单\\Clawhunt\\delivery\\work\\19694\\reference",
+  "baseUrl": "http://127.0.0.1:51788",
+  "startedAt": "2026-12-28T18:57:48.309Z",
   "suites": [
     {
       "suite": "功能",
@@ -13,145 +13,145 @@
           "title": "F01 馆藏检索返回全部合成标本且分类可分辨",
           "ok": true,
           "error": null,
-          "durationMs": 148
+          "durationMs": 562
         },
         {
           "title": "F02 关键词检索命中子串并可按编号过滤",
           "ok": true,
           "error": null,
-          "durationMs": 398
+          "durationMs": 42
         },
         {
           "title": "F03 一次申请可含多件标本并生成多行",
           "ok": true,
           "error": null,
-          "durationMs": 157
+          "durationMs": 60
         },
         {
           "title": "F04 超过 6 件标本整单拒收",
           "ok": true,
           "error": null,
-          "durationMs": 13
+          "durationMs": 16
         },
         {
           "title": "F05 同一标本重复出现在一单内整单拒收",
           "ok": true,
           "error": null,
-          "durationMs": 14
+          "durationMs": 12
         },
         {
           "title": "F06 空标本列表被拒收",
           "ok": true,
           "error": null,
-          "durationMs": 16
+          "durationMs": 19
         },
         {
           "title": "F07 非法日期与倒置区间被拒收",
           "ok": true,
           "error": null,
-          "durationMs": 34
+          "durationMs": 31
         },
         {
           "title": "F08 含 holotype 的整单批准被拒且返回全部 blockers",
           "ok": true,
           "error": null,
-          "durationMs": 80
+          "durationMs": 84
         },
         {
           "title": "F09 正常标本可整单批准且状态由行派生",
           "ok": true,
           "error": null,
-          "durationMs": 76
+          "durationMs": 99
         },
         {
           "title": "F10 部分交运显示部分进度且整单不回到待批",
           "ok": true,
           "error": null,
-          "durationMs": 86
+          "durationMs": 102
         },
         {
           "title": "F11 重复交运返回 409",
           "ok": true,
           "error": null,
-          "durationMs": 98
+          "durationMs": 86
         },
         {
           "title": "F12 未交运不可归还",
           "ok": true,
           "error": null,
-          "durationMs": 83
+          "durationMs": 82
         },
         {
           "title": "F13 归还验状 C 自动隔离并阻止后续批准",
           "ok": true,
           "error": null,
-          "durationMs": 164
+          "durationMs": 204
         },
         {
           "title": "F14 验状 A/B 不触发隔离",
           "ok": true,
           "error": null,
-          "durationMs": 129
+          "durationMs": 336
         },
         {
           "title": "F15 非法验状值被拒收",
           "ok": true,
           "error": null,
-          "durationMs": 116
+          "durationMs": 119
         },
         {
           "title": "F16 驳回需理由且状态落到行",
           "ok": true,
           "error": null,
-          "durationMs": 74
+          "durationMs": 80
         },
         {
           "title": "F17 区间重叠的同标本申请被拒（闭区间端点相交）",
           "ok": true,
           "error": null,
-          "durationMs": 86
+          "durationMs": 116
         },
         {
           "title": "F18 区间不重叠的同标本申请可批准",
           "ok": true,
           "error": null,
-          "durationMs": 93
+          "durationMs": 115
         },
         {
           "title": "F19 同一标本并发批准至多一笔成功且无半写",
           "ok": true,
           "error": null,
-          "durationMs": 226
+          "durationMs": 118
         },
         {
           "title": "F20 版本冲突返回 409",
           "ok": true,
           "error": null,
-          "durationMs": 42
+          "durationMs": 47
         },
         {
           "title": "F21 详情时间线记录创建/批准/交运/归还",
           "ok": true,
           "error": null,
-          "durationMs": 169
+          "durationMs": 118
         },
         {
           "title": "F22 未知借展单返回 404",
           "ok": true,
           "error": null,
-          "durationMs": 11
+          "durationMs": 10
         },
         {
           "title": "F23 未知标本返回 404",
           "ok": true,
           "error": null,
-          "durationMs": 22
+          "durationMs": 8
         },
         {
           "title": "F24 解除隔离须填原因且之后可再批准",
           "ok": true,
           "error": null,
-          "durationMs": 209
+          "durationMs": 214
         }
       ]
     },
@@ -165,7 +165,7 @@
           "title": "R01 历史借展单仍在且编号与字段不变",
           "ok": true,
           "error": null,
-          "durationMs": 25
+          "durationMs": 21
         },
         {
           "title": "R02 旧单状态语义保持（已归还/已驳回/已交运）",
@@ -177,49 +177,49 @@
           "title": "R03 旧单详情仍可打开且含时间线",
           "ok": true,
           "error": null,
-          "durationMs": 32
+          "durationMs": 29
         },
         {
           "title": "R04 旧单可继续走新的整单审批（不回归）",
           "ok": true,
           "error": null,
-          "durationMs": 56
+          "durationMs": 45
         },
         {
           "title": "R05 CSV 保留旧列序且新列追加在末尾",
           "ok": true,
           "error": null,
-          "durationMs": 22
+          "durationMs": 23
         },
         {
           "title": "R06 CSV 每行对应一条标本行且含旧单",
           "ok": true,
           "error": null,
-          "durationMs": 16
+          "durationMs": 24
         },
         {
           "title": "R07 机构列表保持 5 家且代码稳定",
           "ok": true,
           "error": null,
-          "durationMs": 11
+          "durationMs": 32
         },
         {
           "title": "R08 馆藏检索旧参数仍可用（q 与空条件）",
           "ok": true,
           "error": null,
-          "durationMs": 23
+          "durationMs": 33
         },
         {
           "title": "R09 首页与关键页面可访问且含核心入口",
           "ok": true,
           "error": null,
-          "durationMs": 206
+          "durationMs": 168
         },
         {
           "title": "R10 借展单详情页可访问",
           "ok": true,
           "error": null,
-          "durationMs": 62
+          "durationMs": 37
         }
       ]
     },
@@ -233,49 +233,49 @@
           "title": "I01 表单控件具有可访问名称（label for 关联）",
           "ok": true,
           "error": null,
-          "durationMs": 32
+          "durationMs": 31
         },
         {
           "title": "I02 交互控件使用原生可聚焦元素",
           "ok": true,
           "error": null,
-          "durationMs": 56
+          "durationMs": 41
         },
         {
           "title": "I03 详情页按行状态给出对应的流转入口",
           "ok": true,
           "error": null,
-          "durationMs": 75
+          "durationMs": 51
         },
         {
           "title": "I04 客户端错误提示使用 role=alert 语义",
           "ok": true,
           "error": null,
-          "durationMs": 39
+          "durationMs": 46
         },
         {
           "title": "I05 借展单列表单次请求渲染全部行（无 N+1 拉取）",
           "ok": true,
           "error": null,
-          "durationMs": 68
+          "durationMs": 60
         },
         {
           "title": "I06 检索页一次渲染全部标本",
           "ok": true,
           "error": null,
-          "durationMs": 107
+          "durationMs": 49
         },
         {
           "title": "I07 窄屏可用：页面声明视口并含可读标签",
           "ok": true,
           "error": null,
-          "durationMs": 72
+          "durationMs": 25
         },
         {
           "title": "I08 响应时间观察（记录均值，不设毫秒门槛）",
           "ok": true,
           "error": null,
-          "durationMs": 130
+          "durationMs": 91
         }
       ]
     }
@@ -283,28 +283,29 @@
   "persistence": {
     "ok": true,
     "loanId": 30,
-    "detail": "验证-52120e972012"
+    "detail": "验证-14ccfcd90a83"
   },
   "observations": [
     {
       "name": "specimens_search_avg_ms",
-      "average": 13,
+      "average": 9,
       "samples": [
-        27,
-        14,
-        10,
-        13,
-        12,
+        8,
         11,
-        10,
-        15,
         9,
-        9
+        8,
+        10,
+        10,
+        8,
+        9,
+        9,
+        8
       ]
     }
   ],
   "passed": true,
+  "build": "auto",
   "totalCases": 42,
   "failedCases": 0,
-  "finishedAt": "2026-12-28T16:12:34.278Z"
+  "finishedAt": "2026-12-28T19:00:20.227Z"
 }

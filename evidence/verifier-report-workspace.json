@@ -1,7 +1,7 @@
 {
-  "appDir": "E:\\AI接单\\Clawhunt\\delivery\\work\\19694\\repo\\workspace",
-  "baseUrl": "http://127.0.0.1:64364",
-  "startedAt": "2026-12-28T16:38:16.351Z",
+  "appDir": "E:\\AI接单\\Clawhunt\\delivery\\work\\19694\\workspace",
+  "baseUrl": "http://127.0.0.1:58084",
+  "startedAt": "2026-12-28T19:05:28.767Z",
   "suites": [
     {
       "suite": "功能",
@@ -13,25 +13,25 @@
           "title": "F01 馆藏检索返回全部合成标本且分类可分辨",
           "ok": true,
           "error": null,
-          "durationMs": 154
+          "durationMs": 219
         },
         {
           "title": "F02 关键词检索命中子串并可按编号过滤",
           "ok": true,
           "error": null,
-          "durationMs": 811
+          "durationMs": 668
         },
         {
           "title": "F03 一次申请可含多件标本并生成多行",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 41
+          "durationMs": 75
         },
         {
           "title": "F04 超过 6 件标本整单拒收",
           "ok": true,
           "error": null,
-          "durationMs": 11
+          "durationMs": 18
         },
         {
           "title": "F05 同一标本重复出现在一单内整单拒收",
@@ -49,67 +49,67 @@
           "title": "F07 非法日期与倒置区间被拒收",
           "ok": true,
           "error": null,
-          "durationMs": 32
+          "durationMs": 34
         },
         {
           "title": "F08 含 holotype 的整单批准被拒且返回全部 blockers",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 29
+          "durationMs": 42
         },
         {
           "title": "F09 正常标本可整单批准且状态由行派生",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 21
+          "durationMs": 20
         },
         {
           "title": "F10 部分交运显示部分进度且整单不回到待批",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 22
+          "durationMs": 23
         },
         {
           "title": "F11 重复交运返回 409",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 23
+          "durationMs": 21
         },
         {
           "title": "F12 未交运不可归还",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 17
+          "durationMs": 20
         },
         {
           "title": "F13 归还验状 C 自动隔离并阻止后续批准",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 20
+          "durationMs": 24
         },
         {
           "title": "F14 验状 A/B 不触发隔离",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 17
+          "durationMs": 18
         },
         {
           "title": "F15 非法验状值被拒收",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 22
+          "durationMs": 20
         },
         {
           "title": "F16 驳回需理由且状态落到行",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 21
+          "durationMs": 22
         },
         {
           "title": "F17 区间重叠的同标本申请被拒（闭区间端点相交）",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 16
+          "durationMs": 18
         },
         {
           "title": "F18 区间不重叠的同标本申请可批准",
@@ -121,37 +121,37 @@
           "title": "F19 同一标本并发批准至多一笔成功且无半写",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 18
+          "durationMs": 20
         },
         {
           "title": "F20 版本冲突返回 409",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 16
+          "durationMs": 21
         },
         {
           "title": "F21 详情时间线记录创建/批准/交运/归还",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 18
+          "durationMs": 22
         },
         {
           "title": "F22 未知借展单返回 404",
           "ok": true,
           "error": null,
-          "durationMs": 13
+          "durationMs": 15
         },
         {
           "title": "F23 未知标本返回 404",
           "ok": true,
           "error": null,
-          "durationMs": 54
+          "durationMs": 264
         },
         {
           "title": "F24 解除隔离须填原因且之后可再批准",
           "ok": false,
           "error": "创建借展单应返回 201｜期望 HTTP 201，实际 400｜响应体: {\"error\":{\"code\":\"VALIDATION\",\"message\":\"specimenId 必须是正整数\"}}",
-          "durationMs": 18
+          "durationMs": 21
         }
       ]
     },
@@ -165,13 +165,13 @@
           "title": "R01 历史借展单仍在且编号与字段不变",
           "ok": false,
           "error": "Cannot read properties of undefined (reading 'length')",
-          "durationMs": 13
+          "durationMs": 12
         },
         {
           "title": "R02 旧单状态语义保持（已归还/已驳回/已交运）",
           "ok": true,
           "error": null,
-          "durationMs": 9
+          "durationMs": 14
         },
         {
           "title": "R03 旧单详情仍可打开且含时间线",
@@ -183,43 +183,43 @@
           "title": "R04 旧单可继续走新的整单审批（不回归）",
           "ok": true,
           "error": null,
-          "durationMs": 61
+          "durationMs": 501
         },
         {
           "title": "R05 CSV 保留旧列序且新列追加在末尾",
           "ok": false,
           "error": "旧 9 列 + 新增 3 列｜期望 12，实际 9",
-          "durationMs": 15
+          "durationMs": 13
         },
         {
           "title": "R06 CSV 每行对应一条标本行且含旧单",
           "ok": false,
           "error": "CSV 应含标本编号｜未找到片段: AM-101",
-          "durationMs": 11
+          "durationMs": 12
         },
         {
           "title": "R07 机构列表保持 5 家且代码稳定",
           "ok": true,
           "error": null,
-          "durationMs": 13
+          "durationMs": 16
         },
         {
           "title": "R08 馆藏检索旧参数仍可用（q 与空条件）",
           "ok": true,
           "error": null,
-          "durationMs": 24
+          "durationMs": 29
         },
         {
           "title": "R09 首页与关键页面可访问且含核心入口",
           "ok": true,
           "error": null,
-          "durationMs": 147
+          "durationMs": 190
         },
         {
           "title": "R10 借展单详情页可访问",
           "ok": true,
           "error": null,
-          "durationMs": 43
+          "durationMs": 55
         }
       ]
     },
@@ -233,49 +233,49 @@
           "title": "I01 表单控件具有可访问名称（label for 关联）",
           "ok": true,
           "error": null,
-          "durationMs": 25
+          "durationMs": 96
         },
         {
           "title": "I02 交互控件使用原生可聚焦元素",
           "ok": true,
           "error": null,
-          "durationMs": 29
+          "durationMs": 33
         },
         {
           "title": "I03 详情页按行状态给出对应的流转入口",
           "ok": false,
           "error": "归还入口应说明验状要求｜未找到片段: 验状",
-          "durationMs": 50
+          "durationMs": 54
         },
         {
           "title": "I04 客户端错误提示使用 role=alert 语义",
           "ok": true,
           "error": null,
-          "durationMs": 28
+          "durationMs": 36
         },
         {
           "title": "I05 借展单列表单次请求渲染全部行（无 N+1 拉取）",
           "ok": true,
           "error": null,
-          "durationMs": 39
+          "durationMs": 54
         },
         {
           "title": "I06 检索页一次渲染全部标本",
           "ok": true,
           "error": null,
-          "durationMs": 31
+          "durationMs": 39
         },
         {
           "title": "I07 窄屏可用：页面声明视口并含可读标签",
           "ok": true,
           "error": null,
-          "durationMs": 24
+          "durationMs": 30
         },
         {
           "title": "I08 响应时间观察（记录均值，不设毫秒门槛）",
           "ok": true,
           "error": null,
-          "durationMs": 91
+          "durationMs": 109
         }
       ]
     }
@@ -288,23 +288,24 @@
   "observations": [
     {
       "name": "specimens_search_avg_ms",
-      "average": 9,
+      "average": 11,
       "samples": [
-        10,
-        11,
-        8,
         9,
-        8,
-        7,
+        14,
+        12,
         9,
-        10,
         11,
-        7
+        9,
+        12,
+        9,
+        13,
+        10
       ]
     }
   ],
   "passed": false,
+  "build": "auto",
   "totalCases": 42,
   "failedCases": 21,
-  "finishedAt": "2026-12-28T16:38:34.633Z"
+  "finishedAt": "2026-12-28T19:10:23.177Z"
 }

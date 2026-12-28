@@ -2,7 +2,7 @@ path,origin,generation_method,sha256,bytes,license,ai_training_and_eval_allowed,
 .gitignore,本项目原创,手工编写,3da856d8c0c1635703cd4f5fcc4b55eb422dd765b63ef01ac0fbb883535ebf88,90,MIT,yes,yes,no,no,no
 CHANGE-EMAILS.md,本项目原创,手工编写,c2ab36a25b34e0b2e700404faa31d0aa39e65f14a957740d8e8da37ee7dfb407,4775,MIT,yes,yes,no,no,no
 LICENSE,本项目原创,手工编写,c4b563268bdfa37c8db502aa0fb84d64b50bc5f5bb7bf3a451cb8eb52e61d38a,1680,MIT,yes,yes,no,no,no
-README.md,本项目原创,手工编写,3edc3db8e83324b9cd8fd4dd96850e41c720d90475ee1f5c901caf613b5cc602,2582,MIT,yes,yes,no,no,no
+README.md,本项目原创,手工编写,b0407b294bfdd0d59bb2dba975f425a7141718136aac7bc92a40470bb5694b5c,3880,MIT,yes,yes,no,no,no
 TASK.md,本项目原创,手工编写,3dd234164c22fd161a76867aa8201f528ca7d394e82d0b4da6dccabb569e3fbd,6948,MIT,yes,yes,no,no,no
 THIRD_PARTY.md,本项目原创,手工编写,efd5c30e8b55d3ef4e1d48e3d120507f4edcbad105546b179beb8f027b5d8557,2057,MIT,yes,yes,no,no,no
 controls/README.md,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,e9fb112875d2632ac5f61e025d007a1abce468cab3b9729274bedf67c97e6f67,1083,MIT,yes,yes,no,no,no
@@ -39,6 +39,7 @@ controls/no-tx/lib/validation.ts,本项目原创（由参考解复制后人为�
 controls/no-tx/migrations/001_init.sql,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,afa3eea8bbe9709e60f41640b0e52bd59c6ab22083371df172d6133fed83a9f6,1390,MIT,yes,yes,no,no,no
 controls/no-tx/migrations/002_loan_lines.sql,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,c6943a8cf79a04d6e88595053fc61cbe8b8527ea2f2823b6f89091ee8a41f776,1594,MIT,yes,yes,no,no,no
 controls/no-tx/migrations/manifest.json,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,c5bfb2b3c59a9ab30e889abd3e51dff70271e47842e6cab49d801e44feda2cda,88,MIT,yes,yes,no,no,no
+controls/no-tx/next-env.d.ts,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,f4e8976c19fc926644d72610bf1058bd6bf52add97e46a02bc0b912a751625c0,268,MIT,yes,yes,no,no,no
 controls/no-tx/next.config.mjs,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,dfb81d213014c9c9b53b2d18b4950aa805d36e08509d2b24b9997f8b4542ae32,119,MIT,yes,yes,no,no,no
 controls/no-tx/package.json,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,03be5d037ebb5ed58bf7cb410f5f844075b700c49a9228dc7ba06ded9ec97273,512,MIT,yes,yes,no,no,no
 controls/no-tx/pnpm-lock.yaml,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,33a0b59b33087e7bff809c719628559088617e288b5949f80c0f01a464315046,19636,MIT,yes,yes,no,no,no
@@ -78,6 +79,7 @@ controls/status-only/lib/validation.ts,本项目原创（由参考解复制后�
 controls/status-only/migrations/001_init.sql,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,afa3eea8bbe9709e60f41640b0e52bd59c6ab22083371df172d6133fed83a9f6,1390,MIT,yes,yes,no,no,no
 controls/status-only/migrations/002_loan_lines.sql,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,c6943a8cf79a04d6e88595053fc61cbe8b8527ea2f2823b6f89091ee8a41f776,1594,MIT,yes,yes,no,no,no
 controls/status-only/migrations/manifest.json,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,c5bfb2b3c59a9ab30e889abd3e51dff70271e47842e6cab49d801e44feda2cda,88,MIT,yes,yes,no,no,no
+controls/status-only/next-env.d.ts,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,f4e8976c19fc926644d72610bf1058bd6bf52add97e46a02bc0b912a751625c0,268,MIT,yes,yes,no,no,no
 controls/status-only/next.config.mjs,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,dfb81d213014c9c9b53b2d18b4950aa805d36e08509d2b24b9997f8b4542ae32,119,MIT,yes,yes,no,no,no
 controls/status-only/package.json,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,03be5d037ebb5ed58bf7cb410f5f844075b700c49a9228dc7ba06ded9ec97273,512,MIT,yes,yes,no,no,no
 controls/status-only/pnpm-lock.yaml,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,33a0b59b33087e7bff809c719628559088617e288b5949f80c0f01a464315046,19636,MIT,yes,yes,no,no,no
@@ -117,6 +119,7 @@ controls/ui-only/lib/validation.ts,本项目原创（由参考解复制后人为
 controls/ui-only/migrations/001_init.sql,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,afa3eea8bbe9709e60f41640b0e52bd59c6ab22083371df172d6133fed83a9f6,1390,MIT,yes,yes,no,no,no
 controls/ui-only/migrations/002_loan_lines.sql,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,c6943a8cf79a04d6e88595053fc61cbe8b8527ea2f2823b6f89091ee8a41f776,1594,MIT,yes,yes,no,no,no
 controls/ui-only/migrations/manifest.json,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,c5bfb2b3c59a9ab30e889abd3e51dff70271e47842e6cab49d801e44feda2cda,88,MIT,yes,yes,no,no,no
+controls/ui-only/next-env.d.ts,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,f4e8976c19fc926644d72610bf1058bd6bf52add97e46a02bc0b912a751625c0,268,MIT,yes,yes,no,no,no
 controls/ui-only/next.config.mjs,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,dfb81d213014c9c9b53b2d18b4950aa805d36e08509d2b24b9997f8b4542ae32,119,MIT,yes,yes,no,no,no
 controls/ui-only/package.json,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,03be5d037ebb5ed58bf7cb410f5f844075b700c49a9228dc7ba06ded9ec97273,512,MIT,yes,yes,no,no,no
 controls/ui-only/pnpm-lock.yaml,本项目原创（由参考解复制后人为植入一处残缺，用于反规避对照）,基于本项目参考解的派生修改,33a0b59b33087e7bff809c719628559088617e288b5949f80c0f01a464315046,19636,MIT,yes,yes,no,no,no
@@ -156,13 +159,14 @@ reference/lib/validation.ts,本项目原创,手工编写的参考解,404b80fe7b7
 reference/migrations/001_init.sql,本项目原创,手工编写的参考解,afa3eea8bbe9709e60f41640b0e52bd59c6ab22083371df172d6133fed83a9f6,1390,MIT,yes,yes,no,no,no
 reference/migrations/002_loan_lines.sql,本项目原创,手工编写的参考解,c6943a8cf79a04d6e88595053fc61cbe8b8527ea2f2823b6f89091ee8a41f776,1594,MIT,yes,yes,no,no,no
 reference/migrations/manifest.json,本项目原创,手工编写的参考解,c5bfb2b3c59a9ab30e889abd3e51dff70271e47842e6cab49d801e44feda2cda,88,MIT,yes,yes,no,no,no
+reference/next-env.d.ts,本项目原创,手工编写的参考解,f4e8976c19fc926644d72610bf1058bd6bf52add97e46a02bc0b912a751625c0,268,MIT,yes,yes,no,no,no
 reference/next.config.mjs,本项目原创,手工编写的参考解,dfb81d213014c9c9b53b2d18b4950aa805d36e08509d2b24b9997f8b4542ae32,119,MIT,yes,yes,no,no,no
 reference/package.json,本项目原创,手工编写的参考解,03be5d037ebb5ed58bf7cb410f5f844075b700c49a9228dc7ba06ded9ec97273,512,MIT,yes,yes,no,no,no
 reference/pnpm-lock.yaml,本项目原创,手工编写的参考解,33a0b59b33087e7bff809c719628559088617e288b5949f80c0f01a464315046,19636,MIT,yes,yes,no,no,no
 reference/scripts/db-reset.mjs,本项目原创,手工编写的参考解,270bf05b65c270449662a6355b168c507b09f81fc4afbea13ac81cd71a34852c,2945,MIT,yes,yes,no,no,no
 reference/scripts/seed-data.mjs,本项目原创,手工编写的参考解,a9fae1e97b057360323eeb0be8d297c819598046f09bc6d75d44e61770a302e7,10013,MIT,yes,yes,no,no,no
 reference/tsconfig.json,本项目原创,手工编写的参考解,ab51a20f0c835cdd36703342219c5710506ae900d6338bf57bd4236001ecce2f,667,MIT,yes,yes,no,no,no
-scripts/generate-provenance.mjs,本项目原创,手工编写,040bcff5d3404547815400773041d40e6b3ddba9289e864fcf47bfbb5319ad61,3343,MIT,yes,yes,no,no,no
+scripts/generate-provenance.mjs,本项目原创,手工编写,06f5a24dabccf6d715ff6df60b8dbb8cd4ce83e59a540a741e19ce159b7390e2,3711,MIT,yes,yes,no,no,no
 variants/alt/.gitignore,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,a7364c37f61c7c97baf0d5775c113728f3e5622a0a513b296a6b8efc5051ff3e,94,MIT,yes,yes,no,no,no
 variants/alt/app/api/export/loans.csv/route.ts,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,cc7b148ce66cbcaaa43874035480955faa6b7774f90d7184be28471a58280813,556,MIT,yes,yes,no,no,no
 variants/alt/app/api/institutions/route.ts,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,f9a8ffc33256bce62ac82ac5795a1086396218ec3a01414a57b843cc04ebd27a,311,MIT,yes,yes,no,no,no
@@ -205,6 +209,7 @@ variants/alt/migrations/002_loan_lines.sql,本项目原创（与参考解架构�
 variants/alt/migrations/003_alt_ledger.sql,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,0b6492494db44f9b25ffbb5bbeee8b6c7d22a156658a2f6a6b7aee9fb4a1caaf,479,MIT,yes,yes,no,no,no
 variants/alt/migrations/004_alt_backfill_ledger.sql,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,66bb2b91891a2b22d11b059e953d7c03211505462e4ab7befbfe2efa81a5f88d,726,MIT,yes,yes,no,no,no
 variants/alt/migrations/manifest.json,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,7fae58a47e25867c9f8f4c2c79ca716299a96876120999a989dbcfe11dae141e,149,MIT,yes,yes,no,no,no
+variants/alt/next-env.d.ts,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,f4e8976c19fc926644d72610bf1058bd6bf52add97e46a02bc0b912a751625c0,268,MIT,yes,yes,no,no,no
 variants/alt/next.config.mjs,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,dfb81d213014c9c9b53b2d18b4950aa805d36e08509d2b24b9997f8b4542ae32,119,MIT,yes,yes,no,no,no
 variants/alt/package.json,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,03be5d037ebb5ed58bf7cb410f5f844075b700c49a9228dc7ba06ded9ec97273,512,MIT,yes,yes,no,no,no
 variants/alt/pnpm-lock.yaml,本项目原创（与参考解架构不同的一份正确实现）,独立编写的同契约实现,33a0b59b33087e7bff809c719628559088617e288b5949f80c0f01a464315046,19636,MIT,yes,yes,no,no,no
@@ -214,7 +219,7 @@ variants/alt/tsconfig.json,本项目原创（与参考解架构不同的一份�
 verifier/lib/harness.mjs,本项目原创,手工编写的独立验证器（黑盒）,0b833fdb4a59ecaff6118917da9ce28664aff512dba665519f2dfb40e97318d0,1944,MIT,yes,yes,no,no,no
 verifier/lib/runner.mjs,本项目原创,手工编写的独立验证器（黑盒）,bffb1b2d80789a8c2e0d26677e59e968135eaaf09ae0455081135f5600b4b561,913,MIT,yes,yes,no,no,no
 verifier/rubric.json,本项目原创,手工编写的独立验证器（黑盒）,bb2977b76d0be2f9ed1754e3f8ed90eb77affff1a830fd8ef67e5e3de1c5fc68,4660,MIT,yes,yes,no,no,no
-verifier/run.mjs,本项目原创,手工编写的独立验证器（黑盒）,90a992e457ae0d782792d08311ffe588857e0c11bdedb529e2f43440eafc8b21,9699,MIT,yes,yes,no,no,no
+verifier/run.mjs,本项目原创,手工编写的独立验证器（黑盒）,675f4e6826258b07f377f252c24016a77274bef9b8c0e885be4773af38deb6fe,10603,MIT,yes,yes,no,no,no
 verifier/suites/functional.mjs,本项目原创,手工编写的独立验证器（黑盒）,5f7d0603014617f9b521ac8bb0b8e33f96af8208d01b2ca985fd214e33824860,16821,MIT,yes,yes,no,no,no
 verifier/suites/interaction.mjs,本项目原创,手工编写的独立验证器（黑盒）,2a191a75d4d39408f4d4fc6fa10842ef26601213d63bd629a6accfb0b4522210,4282,MIT,yes,yes,no,no,no
 verifier/suites/regression.mjs,本项目原创,手工编写的独立验证器（黑盒）,6bd20388758d6041dc691a14cb49c5939a233e80932b3f2e86540b65ea71fdb4,6102,MIT,yes,yes,no,no,no
@@ -247,7 +252,10 @@ workspace/lib/http.ts,本项目原创,手工编写的初始工程（需求变更
 workspace/lib/loans.ts,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,f196c465077750dcc6d7cd00ccacc19112151b0c717fee5c637e767d9ffc05b0,13849,MIT,yes,yes,no,no,no
 workspace/lib/validation.ts,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,404b80fe7b7041cc093bda764297b83324b8586428d2f546ba4b8b8e5f7ca919,1603,MIT,yes,yes,no,no,no
 workspace/migrations/001_init.sql,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,afa3eea8bbe9709e60f41640b0e52bd59c6ab22083371df172d6133fed83a9f6,1390,MIT,yes,yes,no,no,no
+workspace/next-env.d.ts,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,f4e8976c19fc926644d72610bf1058bd6bf52add97e46a02bc0b912a751625c0,268,MIT,yes,yes,no,no,no
 workspace/next.config.mjs,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,dfb81d213014c9c9b53b2d18b4950aa805d36e08509d2b24b9997f8b4542ae32,119,MIT,yes,yes,no,no,no
 workspace/package.json,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,bfc037ed676f28a1ba481c09579a35d00269e7962552a7e48ad846e8b5bba10b,512,MIT,yes,yes,no,no,no
 workspace/pnpm-lock.yaml,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,33a0b59b33087e7bff809c719628559088617e288b5949f80c0f01a464315046,19636,MIT,yes,yes,no,no,no
+workspace/scripts/db-reset.mjs,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,f8223a7b903a46bfe14bb53dd333a20d5c52b2ac289d6accc342782436ee15ae,2442,MIT,yes,yes,no,no,no
+workspace/scripts/seed-data.mjs,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,a9fae1e97b057360323eeb0be8d297c819598046f09bc6d75d44e61770a302e7,10013,MIT,yes,yes,no,no,no
 workspace/tsconfig.json,本项目原创,手工编写的初始工程（需求变更前的旧版形态）,ab51a20f0c835cdd36703342219c5710506ae900d6338bf57bd4236001ecce2f,667,MIT,yes,yes,no,no,no
