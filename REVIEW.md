@@ -33,8 +33,10 @@
   - 补推（纳入本 REVIEW.md，并 prune 掉平台内部文件）：请求 `rq-my7kl8ai-j1wsdq`，commit `608f8a2facf5c8c4c737c0f531abb03f4db5ddd4`，push_method=`rest`，`anon_ok=true`。
   - 终推（同步更新后的本文件）：请求 `rq-my7l0c30-xwa9ug`，commit `7694860f946824709da3cf4e87f3b34cc701088b`，push_method=`rest`，`anon_ok=true`。
   - 第二次终推（此前 `rq-my7lae5b-4wze8v` 因 `fetch failed` 失败，重入队 `rq-my7lrz75-wkqbz2` 成功）：commit `8246d826295284f27c51964026a86168d0a741ab`，push_method=`rest`，`anon_ok=true`。
-  - 仓库默认分支最新 commit：`8246d826295284f27c51964026a86168d0a741ab`。
-- 两次推送均经 `repo-queue.mjs` 队列串行消费，未直接调用 GitHub 建仓接口。
+  - 第三次终推（写入 8246d82 记录后）：请求 `rq-my7m4qc2-x4hyme`，commit `1aba0fdd14fccffd0e1fa1bb3099c03df4e3c38e`，push_method=`rest`，`anon_ok=true`。
+  - 第四次终推（写入 1aba0fd 记录并改为“以推送记录为准”的表述）：请求与结果见队列 `repo-queue.mjs list`（pid 19694 末条）；本文件位于仓库 `main` 分支，每次补推都会生成新 commit，因此不再在正文内硬编码“最新 commit”，以 GitHub `main` 分支/队列记录为准。
+- 末尾几次补推产生新 commit 的唯一原因是 REVIEW.md 自身更新；被评测的工程（workspace / reference / variants / controls / verifier / evidence）内容自 `608f8a2` 后未再变动。
+- 全部推送均经 `repo-queue.mjs` 队列串行消费，未直接调用 GitHub 建仓接口。
 - 推送后匿名核验：`REVIEW.md`/`TASK.md`/`PROVENANCE.csv`/`reference/lib/loans.ts`/`controls/no-tx/lib/loans.ts`/`evidence/verifier-report-reference.json` 均 `HTTP 200`；
   平台内部文件 `problem.json`、`REQUIREMENT.md`、`session-id.txt` 已从公开仓库删除（匿名访问返回 404）。
 - 入队前密钥体检：`repo-queue.mjs scan --source <work/19694>` → `upload_count=330`、`ok=true`、`blocked_files=` 空、`blocked_content=` 空、`skipped=` 空。
