@@ -32,7 +32,8 @@
   - 首次推送：请求 `rq-my7k341c-1mwdce`，commit `73862930086b2312c725e30b149e09223f8ca3e0`，push_method=`push`，`anon_ok=true`。
   - 补推（纳入本 REVIEW.md，并 prune 掉平台内部文件）：请求 `rq-my7kl8ai-j1wsdq`，commit `608f8a2facf5c8c4c737c0f531abb03f4db5ddd4`，push_method=`rest`，`anon_ok=true`。
   - 终推（同步更新后的本文件）：请求 `rq-my7l0c30-xwa9ug`，commit `7694860f946824709da3cf4e87f3b34cc701088b`，push_method=`rest`，`anon_ok=true`。
-  - 仓库默认分支最新 commit：`7694860f946824709da3cf4e87f3b34cc701088b`。
+  - 第二次终推（此前 `rq-my7lae5b-4wze8v` 因 `fetch failed` 失败，重入队 `rq-my7lrz75-wkqbz2` 成功）：commit `8246d826295284f27c51964026a86168d0a741ab`，push_method=`rest`，`anon_ok=true`。
+  - 仓库默认分支最新 commit：`8246d826295284f27c51964026a86168d0a741ab`。
 - 两次推送均经 `repo-queue.mjs` 队列串行消费，未直接调用 GitHub 建仓接口。
 - 推送后匿名核验：`REVIEW.md`/`TASK.md`/`PROVENANCE.csv`/`reference/lib/loans.ts`/`controls/no-tx/lib/loans.ts`/`evidence/verifier-report-reference.json` 均 `HTTP 200`；
   平台内部文件 `problem.json`、`REQUIREMENT.md`、`session-id.txt` 已从公开仓库删除（匿名访问返回 404）。
