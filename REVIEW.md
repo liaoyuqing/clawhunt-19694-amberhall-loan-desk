@@ -28,7 +28,12 @@
 
 - 建仓与推送：走队列脚本 `repo-queue.mjs enqueue --identity AsterCode --pid 19694 --repo clawhunt-19694-amberhall-loan-desk --source E:\AI接单\Clawhunt\delivery\work\19694 --branch main`（未加 `--wait`，未直接调用 GitHub 建仓接口，未并发推送）。
 - 队列请求 ID：`rq-my7k341c-1mwdce`；worker：`repo-queue.mjs run --once`（PID 16552）串行消费。
-- 仓库：`https://github.com/liaoyuqing/clawhunt-19694-amberhall-loan-desk`，默认分支 `main`，commit `73862930086b2312c725e30b149e09223f8ca3e0`，push_method=`push`，队列校验 `anon_ok=true`。
+- 仓库：`https://github.com/liaoyuqing/clawhunt-19694-amberhall-loan-desk`，默认分支 `main`。
+  - 首次推送：请求 `rq-my7k341c-1mwdce`，commit `73862930086b2312c725e30b149e09223f8ca3e0`，push_method=`push`，`anon_ok=true`。
+  - 补推（纳入本 REVIEW.md，并 prune 掉平台内部文件）：请求 `rq-my7kl8ai-j1wsdq`，commit `608f8a2facf5c8c4c737c0f531abb03f4db5ddd4`，push_method=`rest`，`anon_ok=true`。
+- 两次推送均经 `repo-queue.mjs` 队列串行消费，未直接调用 GitHub 建仓接口。
+- 推送后匿名核验：`REVIEW.md`/`TASK.md`/`PROVENANCE.csv`/`reference/lib/loans.ts`/`controls/no-tx/lib/loans.ts`/`evidence/verifier-report-reference.json` 均 `HTTP 200`；
+  平台内部文件 `problem.json`、`REQUIREMENT.md`、`session-id.txt` 已从公开仓库删除（匿名访问返回 404）。
 - 入队前密钥体检：`repo-queue.mjs scan --source <work/19694>` → `upload_count=330`、`ok=true`、`blocked_files=` 空、`blocked_content=` 空、`skipped=` 空。
 - 交付物文件数：`PROVENANCE.csv` 收录 252 个文件（不含 node_modules / .next / data / evidence 运行期产物）。
 
