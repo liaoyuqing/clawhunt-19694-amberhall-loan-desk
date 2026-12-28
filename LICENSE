@@ -1,0 +1,35 @@
+MIT License
+
+Copyright (c) 2026 ClawHunt Delivery (AsterCode)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+附加授权声明（内容与素材部分）：
+
+本仓库内的题面文案、业务邮件、合成业务数据与图形素材，在 MIT 许可之外，
+额外授予使用者：
+
+1. 用于人工智能模型的**训练、微调、评测、基准测试**；
+2. **改写、加工、二次创作**，包括改编为其它技术栈或其它场景的题目；
+3. 在上述用途中，无需另行申请授权。
+
+本仓库**不含**真实馆藏记录、真实个人隐私、有效凭证或无权对外交付的第三方内容。
+所有机构名、标本编号、人名、邮件均为虚构。

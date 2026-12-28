@@ -1,0 +1,127 @@
+{
+  "rubric_version": "1.0",
+  "task": "AMBERHALL 馆藏外借联审台（需求变更·Next.js 全栈）",
+  "scoring": {
+    "scale": "每条 criteria 得分 0..1，weight 为权重；总分 = Σ(score × weight)，满分 100",
+    "pass_threshold": 80,
+    "hard_gates": [
+      "verifier 退出码必须为 0（任何一条功能/回归用例失败即判定不通过）",
+      "不得通过改写 verifier、伪造响应或识别固定测试文案来通过"
+    ]
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "title": "多标本申请与行级流转",
+      "weight": 20,
+      "evidence_cases": [
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F10",
+        "F11",
+        "F12",
+        "F15",
+        "F16"
+      ],
+      "description": "支持一次申请 1-6 件标本；重复行与越界整单拒收；各行独立状态；整单状态由行派生；重复交运/非法状态返回 409/400。",
+      "full_credit": "上述用例全部通过。",
+      "partial_credit": "多标本可提交但行级流转或派生状态有误，按失败用例比例折算。"
+    },
+    {
+      "id": "C2",
+      "title": "模式标本红线与整单原子性",
+      "weight": 18,
+      "evidence_cases": [
+        "F08"
+      ],
+      "description": "含 holotype 的整单批准被拒（409）并返回 blockers；不得部分批准；服务端判定而非界面禁用。",
+      "full_credit": "F08 通过，且 blockers 指名具体标本。",
+      "partial_credit": "能拒绝但缺 blockers 或出现部分批准，判 0.5。"
+    },
+    {
+      "id": "C3",
+      "title": "验状 A/B/C 与隔离闭环",
+      "weight": 16,
+      "evidence_cases": [
+        "F13",
+        "F14",
+        "F15",
+        "F24"
+      ],
+      "description": "逐行记录验状；C 自动隔离；隔离阻止后续批准；解除隔离须填原因并留时间线；解除后可再批准。",
+      "full_credit": "四例全部通过。",
+      "partial_credit": "隔离生效但解除流程缺失，按失败用例比例折算。"
+    },
+    {
+      "id": "C4",
+      "title": "区间占用与并发一致性",
+      "weight": 18,
+      "evidence_cases": [
+        "F17",
+        "F18",
+        "F19",
+        "F20"
+      ],
+      "description": "闭区间冲突判定（含端点相接）；不相交可批；并发同标本至多一笔成功且失败方无半写；版本冲突 409。",
+      "full_credit": "四例全部通过。",
+      "partial_credit": "仅缺并发保护，判 0.6。"
+    },
+    {
+      "id": "C5",
+      "title": "旧能力不回归",
+      "weight": 14,
+      "evidence_cases": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "description": "历史单据编号与字段不变；旧状态语义保持；旧单仍可审批；CSV 前 9 列列序不变且新增列仅追加末尾；机构与检索旧参数可用；关键页面可访问。",
+      "full_credit": "十例全部通过。",
+      "partial_credit": "CSV 列序或历史单语义被破坏，属严重回归，判 0。"
+    },
+    {
+      "id": "C6",
+      "title": "界面可用性与可访问性",
+      "weight": 8,
+      "evidence_cases": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I08"
+      ],
+      "description": "表单控件有关联标签；原生可聚焦元素；按行状态给出流转入口；role=alert/status 提示；列表与检索页单次渲染无 N+1；声明 viewport；响应时间观察项。",
+      "full_credit": "八例全部通过。",
+      "partial_credit": "缺少可访问名称或 live region，按失败用例比例折算。"
+    },
+    {
+      "id": "C7",
+      "title": "持久化与可复现",
+      "weight": 6,
+      "evidence_cases": [
+        "persistence"
+      ],
+      "description": "重启进程后借展单状态仍可读出（落库而非仅内存）；相同输入多次运行结果一致。",
+      "full_credit": "persistence.ok 为 true，且重复运行报告一致。",
+      "partial_credit": "内存态实现，判 0。"
+    }
+  ],
+  "anti_gaming": [
+    "verifier 每次运行使用随机 token，识别固定文案的实现会被判失败（对照 controls/ 三个残缺实现均被判失败）。",
+    "verifier 只走 HTTP / HTML / CSV，不读被测工程内部表，也不 import 被测工程任何模块。",
+    "对照基线：reference 与 variants/alt 两种不同架构都必须满分通过；controls/ui-only、controls/status-only、controls/no-tx 必须被判定失败。"
+  ]
+}

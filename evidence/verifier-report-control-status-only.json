@@ -1,0 +1,310 @@
+{
+  "appDir": "E:\\AI接单\\Clawhunt\\delivery\\work\\19694\\controls\\status-only",
+  "baseUrl": "http://127.0.0.1:59204",
+  "startedAt": "2026-12-28T17:18:15.187Z",
+  "suites": [
+    {
+      "suite": "功能",
+      "total": 24,
+      "passed": 17,
+      "failed": 7,
+      "results": [
+        {
+          "title": "F01 馆藏检索返回全部合成标本且分类可分辨",
+          "ok": true,
+          "error": null,
+          "durationMs": 214
+        },
+        {
+          "title": "F02 关键词检索命中子串并可按编号过滤",
+          "ok": true,
+          "error": null,
+          "durationMs": 26
+        },
+        {
+          "title": "F03 一次申请可含多件标本并生成多行",
+          "ok": true,
+          "error": null,
+          "durationMs": 45
+        },
+        {
+          "title": "F04 超过 6 件标本整单拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 13
+        },
+        {
+          "title": "F05 同一标本重复出现在一单内整单拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 12
+        },
+        {
+          "title": "F06 空标本列表被拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 16
+        },
+        {
+          "title": "F07 非法日期与倒置区间被拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 25
+        },
+        {
+          "title": "F08 含 holotype 的整单批准被拒且返回全部 blockers",
+          "ok": true,
+          "error": null,
+          "durationMs": 64
+        },
+        {
+          "title": "F09 正常标本可整单批准且状态由行派生",
+          "ok": false,
+          "error": "整单状态应为 approved｜期望 \"approved\"，实际 \"submitted\"",
+          "durationMs": 44
+        },
+        {
+          "title": "F10 部分交运显示部分进度且整单不回到待批",
+          "ok": false,
+          "error": "整单应为部分交运｜期望 \"partially_shipped\"，实际 \"submitted\"",
+          "durationMs": 60
+        },
+        {
+          "title": "F11 重复交运返回 409",
+          "ok": false,
+          "error": "重复交运应 409｜期望 HTTP 409，实际 200｜响应体: {\"loan\":{\"id\":13,\"code\":\"AH-1013\",\"institutionId\":1,\"institutionName\":\"北岭自然史研究所\",\"requester\":\"验证员\",\"purpose\":\"验收测试\",\"outboundAt\":\"2026-06-01\",\"dueAt\":\"2026-12-31\",\"status\":\"submitted\",\"version\":4,\"rejectReason\":null,\"createdAt\":\"2026-12-28T17:18:20.891Z\",\"lines\":[{\"id\":18,\"lineNo\":1,\"specimenId\":19,\"specimenCode\":\"AM-119\",\"specimenName\":\"琥珀双尾甲\",\"category\":\"regular\",\"status\":\"approved\",\"returnCondi",
+          "durationMs": 74
+        },
+        {
+          "title": "F12 未交运不可归还",
+          "ok": false,
+          "error": "未交运归还应 409｜期望 HTTP 409，实际 200｜响应体: {\"loan\":{\"id\":14,\"code\":\"AH-1014\",\"institutionId\":1,\"institutionName\":\"北岭自然史研究所\",\"requester\":\"验证员\",\"purpose\":\"验收测试\",\"outboundAt\":\"2026-06-01\",\"dueAt\":\"2026-12-31\",\"status\":\"submitted\",\"version\":3,\"rejectReason\":null,\"createdAt\":\"2026-12-28T17:18:20.960Z\",\"lines\":[{\"id\":19,\"lineNo\":1,\"specimenId\":20,\"specimenCode\":\"AM-120\",\"specimenName\":\"琥珀双尾甲\",\"category\":\"regular\",\"status\":\"approved\",\"returnCondi",
+          "durationMs": 54
+        },
+        {
+          "title": "F13 归还验状 C 自动隔离并阻止后续批准",
+          "ok": false,
+          "error": "行应记录验状 C｜期望 \"C\"，实际 null",
+          "durationMs": 66
+        },
+        {
+          "title": "F14 验状 A/B 不触发隔离",
+          "ok": true,
+          "error": null,
+          "durationMs": 78
+        },
+        {
+          "title": "F15 非法验状值被拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 68
+        },
+        {
+          "title": "F16 驳回需理由且状态落到行",
+          "ok": false,
+          "error": "整单应为 rejected｜期望 \"rejected\"，实际 \"submitted\"",
+          "durationMs": 47
+        },
+        {
+          "title": "F17 区间重叠的同标本申请被拒（闭区间端点相交）",
+          "ok": true,
+          "error": null,
+          "durationMs": 76
+        },
+        {
+          "title": "F18 区间不重叠的同标本申请可批准",
+          "ok": true,
+          "error": null,
+          "durationMs": 69
+        },
+        {
+          "title": "F19 同一标本并发批准至多一笔成功且无半写",
+          "ok": true,
+          "error": null,
+          "durationMs": 76
+        },
+        {
+          "title": "F20 版本冲突返回 409",
+          "ok": true,
+          "error": null,
+          "durationMs": 38
+        },
+        {
+          "title": "F21 详情时间线记录创建/批准/交运/归还",
+          "ok": true,
+          "error": null,
+          "durationMs": 87
+        },
+        {
+          "title": "F22 未知借展单返回 404",
+          "ok": true,
+          "error": null,
+          "durationMs": 10
+        },
+        {
+          "title": "F23 未知标本返回 404",
+          "ok": true,
+          "error": null,
+          "durationMs": 7
+        },
+        {
+          "title": "F24 解除隔离须填原因且之后可再批准",
+          "ok": false,
+          "error": "解除隔离后应可批准｜期望 HTTP 200，实际 409｜响应体: {\"error\":{\"code\":\"APPROVAL_BLOCKED\",\"message\":\"借展单不满足批准条件，未做任何修改\",\"blockers\":[\"OVERLAP:AM-130:AH-1027\"]}}",
+          "durationMs": 146
+        }
+      ]
+    },
+    {
+      "suite": "回归",
+      "total": 10,
+      "passed": 8,
+      "failed": 2,
+      "results": [
+        {
+          "title": "R01 历史借展单仍在且编号与字段不变",
+          "ok": true,
+          "error": null,
+          "durationMs": 18
+        },
+        {
+          "title": "R02 旧单状态语义保持（已归还/已驳回/已交运）",
+          "ok": false,
+          "error": "已完成旧单应为 completed｜期望 \"completed\"，实际 \"submitted\"",
+          "durationMs": 15
+        },
+        {
+          "title": "R03 旧单详情仍可打开且含时间线",
+          "ok": true,
+          "error": null,
+          "durationMs": 27
+        },
+        {
+          "title": "R04 旧单可继续走新的整单审批（不回归）",
+          "ok": false,
+          "error": "旧单批准后状态正确｜期望 \"approved\"，实际 \"submitted\"",
+          "durationMs": 40
+        },
+        {
+          "title": "R05 CSV 保留旧列序且新列追加在末尾",
+          "ok": true,
+          "error": null,
+          "durationMs": 22
+        },
+        {
+          "title": "R06 CSV 每行对应一条标本行且含旧单",
+          "ok": true,
+          "error": null,
+          "durationMs": 21
+        },
+        {
+          "title": "R07 机构列表保持 5 家且代码稳定",
+          "ok": true,
+          "error": null,
+          "durationMs": 13
+        },
+        {
+          "title": "R08 馆藏检索旧参数仍可用（q 与空条件）",
+          "ok": true,
+          "error": null,
+          "durationMs": 31
+        },
+        {
+          "title": "R09 首页与关键页面可访问且含核心入口",
+          "ok": true,
+          "error": null,
+          "durationMs": 372
+        },
+        {
+          "title": "R10 借展单详情页可访问",
+          "ok": true,
+          "error": null,
+          "durationMs": 62
+        }
+      ]
+    },
+    {
+      "suite": "交互",
+      "total": 8,
+      "passed": 7,
+      "failed": 1,
+      "results": [
+        {
+          "title": "I01 表单控件具有可访问名称（label for 关联）",
+          "ok": true,
+          "error": null,
+          "durationMs": 38
+        },
+        {
+          "title": "I02 交互控件使用原生可聚焦元素",
+          "ok": true,
+          "error": null,
+          "durationMs": 54
+        },
+        {
+          "title": "I03 详情页按行状态给出对应的流转入口",
+          "ok": false,
+          "error": "种子数据应含已交运借展单",
+          "durationMs": 28
+        },
+        {
+          "title": "I04 客户端错误提示使用 role=alert 语义",
+          "ok": true,
+          "error": null,
+          "durationMs": 79
+        },
+        {
+          "title": "I05 借展单列表单次请求渲染全部行（无 N+1 拉取）",
+          "ok": true,
+          "error": null,
+          "durationMs": 101
+        },
+        {
+          "title": "I06 检索页一次渲染全部标本",
+          "ok": true,
+          "error": null,
+          "durationMs": 49
+        },
+        {
+          "title": "I07 窄屏可用：页面声明视口并含可读标签",
+          "ok": true,
+          "error": null,
+          "durationMs": 37
+        },
+        {
+          "title": "I08 响应时间观察（记录均值，不设毫秒门槛）",
+          "ok": true,
+          "error": null,
+          "durationMs": 117
+        }
+      ]
+    }
+  ],
+  "persistence": {
+    "ok": true,
+    "loanId": 29,
+    "detail": "验证-776dd91436f5"
+  },
+  "observations": [
+    {
+      "name": "specimens_search_avg_ms",
+      "average": 12,
+      "samples": [
+        13,
+        14,
+        12,
+        12,
+        12,
+        10,
+        13,
+        11,
+        10,
+        10
+      ]
+    }
+  ],
+  "passed": false,
+  "totalCases": 42,
+  "failedCases": 10,
+  "finishedAt": "2026-12-28T17:18:30.149Z"
+}

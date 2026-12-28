@@ -1,0 +1,8 @@
+{
+  "preSeed": [
+    "001_init.sql"
+  ],
+  "postSeed": [
+    "002_loan_lines.sql"
+  ]
+}

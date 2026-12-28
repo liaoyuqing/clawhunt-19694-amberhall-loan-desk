@@ -1,0 +1,310 @@
+{
+  "appDir": "E:\\AI接单\\Clawhunt\\delivery\\work\\19694\\controls\\no-tx",
+  "baseUrl": "http://127.0.0.1:61428",
+  "startedAt": "2026-12-28T17:21:59.768Z",
+  "suites": [
+    {
+      "suite": "功能",
+      "total": 24,
+      "passed": 22,
+      "failed": 2,
+      "results": [
+        {
+          "title": "F01 馆藏检索返回全部合成标本且分类可分辨",
+          "ok": true,
+          "error": null,
+          "durationMs": 177
+        },
+        {
+          "title": "F02 关键词检索命中子串并可按编号过滤",
+          "ok": true,
+          "error": null,
+          "durationMs": 367
+        },
+        {
+          "title": "F03 一次申请可含多件标本并生成多行",
+          "ok": true,
+          "error": null,
+          "durationMs": 100
+        },
+        {
+          "title": "F04 超过 6 件标本整单拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 17
+        },
+        {
+          "title": "F05 同一标本重复出现在一单内整单拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 13
+        },
+        {
+          "title": "F06 空标本列表被拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 25
+        },
+        {
+          "title": "F07 非法日期与倒置区间被拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 48
+        },
+        {
+          "title": "F08 含 holotype 的整单批准被拒且返回全部 blockers",
+          "ok": true,
+          "error": null,
+          "durationMs": 104
+        },
+        {
+          "title": "F09 正常标本可整单批准且状态由行派生",
+          "ok": true,
+          "error": null,
+          "durationMs": 127
+        },
+        {
+          "title": "F10 部分交运显示部分进度且整单不回到待批",
+          "ok": true,
+          "error": null,
+          "durationMs": 120
+        },
+        {
+          "title": "F11 重复交运返回 409",
+          "ok": true,
+          "error": null,
+          "durationMs": 170
+        },
+        {
+          "title": "F12 未交运不可归还",
+          "ok": true,
+          "error": null,
+          "durationMs": 116
+        },
+        {
+          "title": "F13 归还验状 C 自动隔离并阻止后续批准",
+          "ok": true,
+          "error": null,
+          "durationMs": 296
+        },
+        {
+          "title": "F14 验状 A/B 不触发隔离",
+          "ok": true,
+          "error": null,
+          "durationMs": 193
+        },
+        {
+          "title": "F15 非法验状值被拒收",
+          "ok": true,
+          "error": null,
+          "durationMs": 172
+        },
+        {
+          "title": "F16 驳回需理由且状态落到行",
+          "ok": true,
+          "error": null,
+          "durationMs": 176
+        },
+        {
+          "title": "F17 区间重叠的同标本申请被拒（闭区间端点相交）",
+          "ok": false,
+          "error": "端点相接应判为冲突｜期望 HTTP 409，实际 200｜响应体: {\"loan\":{\"id\":21,\"code\":\"AH-1021\",\"institutionId\":1,\"institutionName\":\"北岭自然史研究所\",\"requester\":\"验证员\",\"purpose\":\"验收测试\",\"outboundAt\":\"2026-06-30\",\"dueAt\":\"2026-12-31\",\"status\":\"approved\",\"version\":2,\"rejectReason\":null,\"createdAt\":\"2026-12-28T17:22:07.563Z\",\"lines\":[{\"id\":26,\"lineNo\":1,\"specimenId\":25,\"specimenCode\":\"AM-125\",\"specimenName\":\"古蕨孢子\",\"category\":\"regular\",\"status\":\"approved\",\"returnConditi",
+          "durationMs": 174
+        },
+        {
+          "title": "F18 区间不重叠的同标本申请可批准",
+          "ok": true,
+          "error": null,
+          "durationMs": 179
+        },
+        {
+          "title": "F19 同一标本并发批准至多一笔成功且无半写",
+          "ok": false,
+          "error": "并发批准应一成一败｜期望 [200,409]，实际 [200,200]",
+          "durationMs": 174
+        },
+        {
+          "title": "F20 版本冲突返回 409",
+          "ok": true,
+          "error": null,
+          "durationMs": 75
+        },
+        {
+          "title": "F21 详情时间线记录创建/批准/交运/归还",
+          "ok": true,
+          "error": null,
+          "durationMs": 189
+        },
+        {
+          "title": "F22 未知借展单返回 404",
+          "ok": true,
+          "error": null,
+          "durationMs": 14
+        },
+        {
+          "title": "F23 未知标本返回 404",
+          "ok": true,
+          "error": null,
+          "durationMs": 11
+        },
+        {
+          "title": "F24 解除隔离须填原因且之后可再批准",
+          "ok": true,
+          "error": null,
+          "durationMs": 330
+        }
+      ]
+    },
+    {
+      "suite": "回归",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "results": [
+        {
+          "title": "R01 历史借展单仍在且编号与字段不变",
+          "ok": true,
+          "error": null,
+          "durationMs": 31
+        },
+        {
+          "title": "R02 旧单状态语义保持（已归还/已驳回/已交运）",
+          "ok": true,
+          "error": null,
+          "durationMs": 32
+        },
+        {
+          "title": "R03 旧单详情仍可打开且含时间线",
+          "ok": true,
+          "error": null,
+          "durationMs": 37
+        },
+        {
+          "title": "R04 旧单可继续走新的整单审批（不回归）",
+          "ok": true,
+          "error": null,
+          "durationMs": 84
+        },
+        {
+          "title": "R05 CSV 保留旧列序且新列追加在末尾",
+          "ok": true,
+          "error": null,
+          "durationMs": 26
+        },
+        {
+          "title": "R06 CSV 每行对应一条标本行且含旧单",
+          "ok": true,
+          "error": null,
+          "durationMs": 35
+        },
+        {
+          "title": "R07 机构列表保持 5 家且代码稳定",
+          "ok": true,
+          "error": null,
+          "durationMs": 23
+        },
+        {
+          "title": "R08 馆藏检索旧参数仍可用（q 与空条件）",
+          "ok": true,
+          "error": null,
+          "durationMs": 40
+        },
+        {
+          "title": "R09 首页与关键页面可访问且含核心入口",
+          "ok": true,
+          "error": null,
+          "durationMs": 377
+        },
+        {
+          "title": "R10 借展单详情页可访问",
+          "ok": true,
+          "error": null,
+          "durationMs": 147
+        }
+      ]
+    },
+    {
+      "suite": "交互",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "results": [
+        {
+          "title": "I01 表单控件具有可访问名称（label for 关联）",
+          "ok": true,
+          "error": null,
+          "durationMs": 147
+        },
+        {
+          "title": "I02 交互控件使用原生可聚焦元素",
+          "ok": true,
+          "error": null,
+          "durationMs": 133
+        },
+        {
+          "title": "I03 详情页按行状态给出对应的流转入口",
+          "ok": true,
+          "error": null,
+          "durationMs": 115
+        },
+        {
+          "title": "I04 客户端错误提示使用 role=alert 语义",
+          "ok": true,
+          "error": null,
+          "durationMs": 135
+        },
+        {
+          "title": "I05 借展单列表单次请求渲染全部行（无 N+1 拉取）",
+          "ok": true,
+          "error": null,
+          "durationMs": 132
+        },
+        {
+          "title": "I06 检索页一次渲染全部标本",
+          "ok": true,
+          "error": null,
+          "durationMs": 86
+        },
+        {
+          "title": "I07 窄屏可用：页面声明视口并含可读标签",
+          "ok": true,
+          "error": null,
+          "durationMs": 41
+        },
+        {
+          "title": "I08 响应时间观察（记录均值，不设毫秒门槛）",
+          "ok": true,
+          "error": null,
+          "durationMs": 150
+        }
+      ]
+    }
+  ],
+  "persistence": {
+    "ok": true,
+    "loanId": 30,
+    "detail": "验证-64fd4aa0ee4b"
+  },
+  "observations": [
+    {
+      "name": "specimens_search_avg_ms",
+      "average": 15,
+      "samples": [
+        14,
+        12,
+        18,
+        11,
+        14,
+        20,
+        20,
+        11,
+        14,
+        15
+      ]
+    }
+  ],
+  "passed": false,
+  "totalCases": 42,
+  "failedCases": 2,
+  "finishedAt": "2026-12-28T17:22:16.332Z"
+}

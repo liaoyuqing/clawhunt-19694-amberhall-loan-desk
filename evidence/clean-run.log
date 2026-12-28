@@ -1,0 +1,95 @@
+﻿# 干净复现日志（AC2）
+
+生成时间: 2026-12-29 01:30:11 +08:00
+主机: WIN-CSK7PM8R800  OS: Microsoft Windows NT 10.0.26300.0
+Node: v22.22.2  pnpm: 11.28.5  git: git version 2.54.0.windows.1
+
+## 复现目录
+
+全新空目录 E:\AI接单\Clawhunt\delivery\work\19694\evidence\clean-run（仅从 reference/ 复制 package.json、pnpm-lock.yaml、tsconfig.json、next.config.mjs、app/、components/、lib/、migrations/、scripts/，不带 node_modules 与 data/）
+
+## 命令 1：安装依赖
+
+```
+cd evidence/clean-run
+pnpm install --frozen-lockfile --registry=https://registry.npmmirror.com
+```
+
+真实输出（尾部）：
+
+```
++ next 15.5.31
++ react 19.1.10
++ react-dom 19.1.10
++ @types/node 22.20.8
++ @types/react 19.3.4
++ @types/react-dom 19.3.0
++ typescript 5.9.3
+
+Done in 14.8s using pnpm v11.28.5
+INSTALL_EXIT=0
+```
+
+## 命令 2：重建合成数据库
+
+```
+node scripts/db-reset.mjs
+```
+
+真实输出：
+
+```
+applied migration 001_init.sql
+applied migration 002_loan_lines.sql
+database rebuilt at E:\AI接单\Clawhunt\delivery\work\19694\evidence\clean-run\data\amberhall.sqlite
+institutions=5 specimens=32 loans=8
+RESET_EXIT=0
+```
+
+## 命令 3：构建
+
+```
+pnpm build
+```
+
+真实输出（节选）：
+
+```
+ ✓ Compiled successfully in 19.9s
+ ✓ Generating static pages (3/3)
+BUILD_EXIT=0
+```
+
+## 命令 4：启动并取样（第一次，端口 3199）
+
+```
+node node_modules/next/dist/bin/next start -p 3199 -H 127.0.0.1
+```
+
+真实输出：
+
+```
+SERVER_READY=True
+RUN1 home_len=6226 loans_len=6382 csv_len=968
+```
+
+## 命令 5：启动并取样（第二次，端口 3200，同一数据库文件）
+
+```
+node node_modules/next/dist/bin/next start -p 3200 -H 127.0.0.1
+```
+
+真实输出：
+```
+SERVER2_READY=True
+RUN2 home_len=6226 loans_len=6382 csv_len=968
+LOANS_IDENTICAL=True
+CSV_IDENTICAL=True
+HOME_LEN_IDENTICAL=True
+```
+
+## 结论
+
+- 干净目录下 install → db:reset → build → start 四步退出码全为 0。
+- 同一输入两次独立启动，首页长度、/api/loans 响应体、CSV 导出内容逐字节一致（借出/应还日期由请求显式传入，不读系统时钟）。
+- 页面与接口均可访问，服务端日志见 evidence/clean-run/run1-server.log 与 run2-server.log。

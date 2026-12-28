@@ -1,0 +1,61 @@
+{
+  "appDir": "E:\\AI接单\\Clawhunt\\delivery\\work\\19694\\controls\\ui-only",
+  "passed": false,
+  "totalCases": 42,
+  "failedCases": 4,
+  "persistence": {
+    "ok": true,
+    "loanId": 30,
+    "detail": "验证-2aeac9be85dd"
+  },
+  "report": "E:\\AI接单\\Clawhunt\\delivery\\work\\19694\\evidence\\verifier-report-control-ui-only.json",
+  "error": null
+}
+
+[功能] 通过 20/24
+  PASS F01 馆藏检索返回全部合成标本且分类可分辨
+  PASS F02 关键词检索命中子串并可按编号过滤
+  PASS F03 一次申请可含多件标本并生成多行
+  PASS F04 超过 6 件标本整单拒收
+  PASS F05 同一标本重复出现在一单内整单拒收
+  PASS F06 空标本列表被拒收
+  PASS F07 非法日期与倒置区间被拒收
+  FAIL F08 含 holotype 的整单批准被拒且返回全部 blockers → 含 holotype 应被拒｜期望 HTTP 409，实际 200｜响应体: {"loan":{"id":10,"code":"AH-1010","institutionId":1,"institutionName":"北岭自然史研究所","requester":"验证员","purpose":"验收测试","outboundAt":"2026-06-01","dueAt":"2026-12-31","status":"approved","version":2,"rejectReason":null,"createdAt":"2026-12-28T17:17:55.475Z","lines":[{"id":12,"lineNo":1,"specimenId":10,"specimenCode":"AM-110","specimenName":"苔藓包衣","category":"regular","status":"approved","returnConditi
+  PASS F09 正常标本可整单批准且状态由行派生
+  PASS F10 部分交运显示部分进度且整单不回到待批
+  PASS F11 重复交运返回 409
+  PASS F12 未交运不可归还
+  FAIL F13 归还验状 C 自动隔离并阻止后续批准 → 隔离标本所在新单应被拒｜期望 HTTP 409，实际 200｜响应体: {"loan":{"id":16,"code":"AH-1016","institutionId":1,"institutionName":"北岭自然史研究所","requester":"验证员","purpose":"验收测试","outboundAt":"2026-06-01","dueAt":"2026-12-31","status":"approved","version":2,"rejectReason":null,"createdAt":"2026-12-28T17:17:57.817Z","lines":[{"id":21,"lineNo":1,"specimenId":21,"specimenCode":"AM-121","specimenName":"苔藓小蛹","category":"regular","status":"approved","returnConditi
+  PASS F14 验状 A/B 不触发隔离
+  PASS F15 非法验状值被拒收
+  PASS F16 驳回需理由且状态落到行
+  FAIL F17 区间重叠的同标本申请被拒（闭区间端点相交） → 端点相接应判为冲突｜期望 HTTP 409，实际 200｜响应体: {"loan":{"id":21,"code":"AH-1021","institutionId":1,"institutionName":"北岭自然史研究所","requester":"验证员","purpose":"验收测试","outboundAt":"2026-06-30","dueAt":"2026-12-31","status":"approved","version":2,"rejectReason":null,"createdAt":"2026-12-28T17:18:00.693Z","lines":[{"id":26,"lineNo":1,"specimenId":25,"specimenCode":"AM-125","specimenName":"古蕨孢子","category":"regular","status":"approved","returnConditi
+  PASS F18 区间不重叠的同标本申请可批准
+  FAIL F19 同一标本并发批准至多一笔成功且无半写 → 并发批准应一成一败｜期望 [200,409]，实际 [200,200]
+  PASS F20 版本冲突返回 409
+  PASS F21 详情时间线记录创建/批准/交运/归还
+  PASS F22 未知借展单返回 404
+  PASS F23 未知标本返回 404
+  PASS F24 解除隔离须填原因且之后可再批准
+
+[回归] 通过 10/10
+  PASS R01 历史借展单仍在且编号与字段不变
+  PASS R02 旧单状态语义保持（已归还/已驳回/已交运）
+  PASS R03 旧单详情仍可打开且含时间线
+  PASS R04 旧单可继续走新的整单审批（不回归）
+  PASS R05 CSV 保留旧列序且新列追加在末尾
+  PASS R06 CSV 每行对应一条标本行且含旧单
+  PASS R07 机构列表保持 5 家且代码稳定
+  PASS R08 馆藏检索旧参数仍可用（q 与空条件）
+  PASS R09 首页与关键页面可访问且含核心入口
+  PASS R10 借展单详情页可访问
+
+[交互] 通过 8/8
+  PASS I01 表单控件具有可访问名称（label for 关联）
+  PASS I02 交互控件使用原生可聚焦元素
+  PASS I03 详情页按行状态给出对应的流转入口
+  PASS I04 客户端错误提示使用 role=alert 语义
+  PASS I05 借展单列表单次请求渲染全部行（无 N+1 拉取）
+  PASS I06 检索页一次渲染全部标本
+  PASS I07 窄屏可用：页面声明视口并含可读标签
+  PASS I08 响应时间观察（记录均值，不设毫秒门槛）
